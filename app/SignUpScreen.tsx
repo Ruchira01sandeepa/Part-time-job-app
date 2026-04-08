@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useRouter } from 'expo-router';
 import {
     View,
     Text,
@@ -36,6 +37,7 @@ const SignUpScreen: React.FC<SignUpScreenProps> = ({
     onGoogleSignUp,
     onLogin,
 }) => {
+    const router = useRouter();
     const [firstName, setFirstName] = useState('');
     const [lastName, setLastName] = useState('');
     const [email, setEmail] = useState('');
@@ -204,10 +206,13 @@ const SignUpScreen: React.FC<SignUpScreenProps> = ({
                 </TouchableOpacity>
 
                 {/* Login link */}
-                <TouchableOpacity onPress={onLogin} activeOpacity={0.7} style={styles.loginRow}>
+                <TouchableOpacity
+                    onPress={() => router.push('/login')}
+                    activeOpacity={0.7}
+                >
                     <Text style={styles.loginText}>
-                        Already registered?{' '}
-                        <Text style={styles.loginTextBold}>Log in</Text>
+                        Already Registered?{' '}
+                        <Text style={styles.loginLink}>Log in</Text>
                     </Text>
                 </TouchableOpacity>
 
@@ -373,10 +378,7 @@ const styles = StyleSheet.create({
         alignItems: 'center',
         marginTop: 4,
     },
-    loginText: {
-        fontSize: 13,
-        color: '#6B7280',
-    },
+
     loginTextBold: {
         color: '#4F46E5',
         fontWeight: '600',
@@ -389,6 +391,16 @@ const styles = StyleSheet.create({
     },
     termsLink: {
         color: '#4F46E5',
+    },
+    loginText: {
+        textAlign: 'center',
+        color: '#6B7280',
+        marginTop: 15,
+    },
+
+    loginLink: {
+        color: '#4F46E5',
+        fontWeight: '600',
     },
 });
 
